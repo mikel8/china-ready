@@ -18,13 +18,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check out central CMS content
+        uses: actions/checkout@v4
+        with:
+          repository: mikel8/ebmapps-landing-pages
+          ref: main
+          path: .ebmapps
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run research:check
       - run: npm run build
+      - name: Build China Ready blog from central CMS content
+        working-directory: .ebmapps
+        run: node scripts/build-product-blogs.mjs
+      - name: Add CMS-generated blog to China Ready output
+        run: |
+          mkdir -p dist/blog
+          cp -R .ebmapps/chinaready/blog/. dist/blog/
+          test -f dist/CNAME
+          test -f dist/sitemap.xml
+          test -f dist/blog/index.html
+          test -f dist/blog/what-is-china-ready/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
