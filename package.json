@@ -1,0 +1,9 @@
+{
+  "name": "china-ready",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "test": "vitest run", "research:check": "node scripts/research-check.js" },
+  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest" },
+  "devDependencies": { "vitest": "latest" }
+}
