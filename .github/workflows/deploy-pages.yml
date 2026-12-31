@@ -18,12 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check out central CMS content
-        uses: actions/checkout@v4
-        with:
-          repository: mikel8/ebmapps-landing-pages
-          ref: main
-          path: .ebmapps
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -32,6 +26,12 @@ jobs:
       - run: npm test
       - run: npm run research:check
       - run: npm run build
+      - name: Check out central CMS content
+        uses: actions/checkout@v4
+        with:
+          repository: mikel8/ebmapps-landing-pages
+          ref: main
+          path: .ebmapps
       - name: Build China Ready blog from central CMS content
         working-directory: .ebmapps
         run: node scripts/build-product-blogs.mjs
