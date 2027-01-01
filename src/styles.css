@@ -248,3 +248,32 @@
 .workstay-compare th:first-child{width:140px;font:9px 'DM Mono';text-transform:uppercase;color:#6b716b}
 .workstay-compare th span,.workstay-compare td span{display:block;font:9px 'DM Mono';color:#6b716b;margin-top:5px}
 @media(max-width:760px){.workstay-controls{grid-template-columns:1fr}.workstay-grid{grid-template-columns:1fr}.workstay-summary{min-height:0}.workstay-facts>div{grid-template-columns:105px 1fr}.workstay-card{padding:18px}}
+
+
+/* Remote-work readiness is the primary view; lodging is supporting context. */
+.workstay-work-card{padding:22px}
+.workbase-signals{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e6e0d6;border:1px solid #e6e0d6;margin:12px 0}
+.workbase-signals>div{background:#f8f6f0;padding:14px;min-width:0}
+.workbase-signals span{font:9px 'DM Mono';text-transform:uppercase;letter-spacing:.04em;color:#b85b3e}
+.workbase-signals p{font-size:12px;color:#37423c;margin:6px 0 0}
+.workstay-stay-details{margin:14px 0}
+.workstay-stay-details summary{font:10px 'DM Mono';color:#b85b3e;cursor:pointer}
+.workstay-detail-line{font-size:12px;color:#505953;margin:12px 0 8px}
+.workstay-stay-details .workstay-price{margin:8px 0}
+.workday-planning{margin:70px 0 30px;border-top:1px solid #d9d4c9;padding-top:26px}
+.workday-planning-head{max-width:720px}
+.workday-planning-head h3{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.04em;margin:0 0 10px}
+.workday-planning-head>p:last-child{font-size:14px;color:#505953}
+.workday-check-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#d9d4c9;border:1px solid #d9d4c9;margin:22px 0}
+.workday-check-grid article{background:#fffdf9;padding:16px;min-height:180px}
+.workday-check-grid h4{margin:14px 0 7px;font-size:15px}
+.workday-check-grid p{margin:0;font-size:11px;color:#505953}
+.workday-mobile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.workday-mobile>div{background:#17211e;color:#f4f1ea;padding:20px}
+.workday-mobile .eyebrow{color:#ed9d7e;font-size:9px;margin:0 0 8px}
+.workday-mobile h4{font-size:16px;margin:0 0 8px}
+.workday-mobile p:not(.eyebrow){font-size:12px;color:#c6cbc4;margin:0 0 12px}
+.workday-mobile a{font:10px 'DM Mono';color:#ed9d7e;text-decoration:none}
+.workday-mobile a:hover,.workday-mobile a:focus-visible{text-decoration:underline}
+@media(max-width:900px){.workday-check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workday-mobile{grid-template-columns:1fr}}
+@media(max-width:620px){.workbase-signals{grid-template-columns:1fr}.workday-check-grid{grid-template-columns:1fr}.workday-check-grid article{min-height:0}.workstay-work-card{padding:18px}}
