@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import ReadinessAssessment from './ReadinessAssessment';
 import Feedback from './Feedback';
-import { cities } from './data/cities';
+import Discovery from './Discovery';
+import FieldGuide from './FieldGuide';
 import { frictions } from './data/frictions';
 import { sources } from './data/sources';
 import { passportOptions, intentOptions, getEntryResult, freshnessForFacts } from './data/entryVisa';
@@ -26,9 +27,9 @@ function SiteHeader({ onNavigate, onAssessment }) {
       <span className="nav-note">Your first month in China, made understandable</span>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="#home" onClick={(event) => { event.preventDefault(); onNavigate('home'); }}>Home</a>
+        <a href="#discover" onClick={(event) => { event.preventDefault(); onNavigate('discover'); }}>Discover</a>
         <button type="button" onClick={onAssessment}>Readiness</button>
         <a href="#prepare" onClick={(event) => { event.preventDefault(); onNavigate('prepare'); }}>Prepare</a>
-        <a href="#cities" onClick={(event) => { event.preventDefault(); onNavigate('cities'); }}>Cities</a>
         <a href="#feedback" onClick={(event) => { event.preventDefault(); onNavigate('feedback'); }}>Join beta</a>
         <a href="/blog/">Blog</a>
       </nav>
@@ -49,6 +50,7 @@ export default function App() {
   };
 
   const header = <SiteHeader onNavigate={navigateTo} onAssessment={() => setView('assessment')} />;
+  const joinBeta = () => navigateTo('feedback');
 
   if (view === 'assessment') {
     return <main>{header}<ReadinessAssessment onClose={() => setView('home')} /><Feedback/><SiteFooter onNavigate={navigateTo} /></main>;
@@ -62,38 +64,38 @@ export default function App() {
     <main>
       {header}
       <section className="hero" id="home">
-        <p className="eyebrow">A guided first-month experience</p>
-        <h1>Take your first month<br/><em>in China with a clear plan.</em></h1>
-        <p className="lede">China Ready helps curious Western remote workers make the leap into a genuinely new experience — with a reliable starting point and enough practical knowledge to adapt confidently.</p>
-        <button className="hero-cta" onClick={() => setView('assessment')}>Take the First Month Assessment →</button>
-        <div className="legend"><Badge verified/><span>Evidence-backed</span><Badge/><span>Research still needed</span></div>
+        <p className="eyebrow">A field guide to China’s emerging remote-work communities</p>
+        <h1>Work from somewhere<br/><em>you haven’t discovered yet.</em></h1>
+        <p className="lede">China Ready follows locally built nomad and remote-work communities, including Chinese-language sources, and turns the useful context into practical English field notes. Plan a first month that protects your work while opening the door to a genuinely different experience.</p>
+        <div className="hero-actions">
+          <a className="hero-cta" href="#discover" onClick={(event) => { event.preventDefault(); navigateTo('discover'); }}>Explore emerging communities →</a>
+          <a className="hero-cta hero-cta-secondary" href="#field-guide" onClick={(event) => { event.preventDefault(); navigateTo('field-guide'); }}>Get the free field guide</a>
+          <button className="hero-cta hero-cta-secondary" onClick={() => setView('assessment')}>Check your first-month readiness</button>
+        </div>
+        <p className="hero-note">A discovery guide and planning companion—not a booking service or a promise that a listing is current.</p>
       </section>
-
-      <div id="feedback" className="page-anchor"><Feedback/></div>
 
       <section className="purpose" id="mission">
-        <p className="eyebrow">Founding membership · coming later</p>
-        <h2>A guided first month, not a content library.</h2>
-        <p>Future founding members will get a maintained preparation experience. Payments and protected member access are not connected yet.</p>
+        <p className="eyebrow">The gap we’re here to close</p>
+        <h2>Global directories are a reference point. China needs a closer look.</h2>
+        <div className="purpose-copy">
+          <p>Broad nomad directories can help compare established hubs. China Ready has a different job: follow new opportunities taking shape inside China, make local sources easier to discover in English, and show what a remote worker should verify before committing a month.</p>
+          <p>We’re building around the first real stay: keep your work functioning, learn how daily life works, and meet people who can make an unfamiliar place feel approachable.</p>
+        </div>
       </section>
 
-      <section id="cities" className="page-section">
-        <div className="section-head"><h2>Six cities, one honest baseline</h2><span className="count">Explore the starting points</span></div>
-        <div className="city-grid">{cities.map((city, index) => (
-          <article className="city-card" key={city.id}>
-            <span className="city-index">0{index + 1}</span><h3>{city.name}</h3><p>{city.summary}</p>
-          </article>
-        ))}</div>
-        <section className="friction-section">
-          <div className="section-head"><h2>What makes a stay feel hard?</h2><span className="count">The practical friction</span></div>
+      <Discovery onJoin={joinBeta} />
+      <FieldGuide onJoin={joinBeta} />
+      <div id="feedback" className="page-anchor"><Feedback/></div>
+
+      <section id="prepare" className="page-section prep-section">
+        <div className="section-head"><h2>Make the first month workable</h2><span className="count">Practical basics and visible friction</span></div>
+        <section className="friction-section first-month-frictions">
+          <div className="section-head"><h2>What can make the first month hard?</h2><span className="count">The friction to plan around</span></div>
           <div className="friction-grid">{frictions.map((friction) => (
             <div className="friction" key={friction.id}><h3>{friction.label}</h3><p>{friction.description}</p></div>
           ))}</div>
         </section>
-      </section>
-
-      <section id="prepare" className="page-section prep-section">
-        <div className="section-head"><h2>Prepare to make the leap</h2><span className="count">Practical, evidence-backed basics</span></div>
         <section className="visa-module">
           <div className="freshness">Research freshness · checked {freshness.lastChecked}</div>
           <h2>Can I go?</h2>
@@ -126,9 +128,11 @@ export default function App() {
 function SiteFooter({ onNavigate, onReport }) {
   return (
     <footer className="site-footer">
-      <div className="footer-brand"><span className="logo">China <i>Ready</i></span><p>Your first month in China, made understandable.</p></div>
+      <div className="footer-brand"><span className="logo">China <i>Ready</i></span><p>Discover emerging China. Plan a workable first month.</p></div>
       <div className="footer-links">
         <a href="/blog/">Blog</a>
+        <a href="#discover" onClick={(event) => { event.preventDefault(); onNavigate('discover'); }}>Discover</a>
+        <a href="#field-guide" onClick={(event) => { event.preventDefault(); onNavigate('field-guide'); }}>Free field guide</a>
         <a href="#feedback" onClick={(event) => { event.preventDefault(); onNavigate('feedback'); }}>Join the beta</a>
         <a href="https://x.com/chinaready_cc" target="_blank" rel="noopener noreferrer">X · @chinaready_cc ↗</a>
         <a href="https://apps.ebmapps.cc/feedback/?product=china-ready" target="_blank" rel="noopener noreferrer">Feedback</a>

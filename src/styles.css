@@ -33,3 +33,73 @@
 .footer-bottom button{border:1px solid #c8c3b8;background:transparent;padding:7px 10px;color:#6b716b;font:10px 'DM Mono';cursor:pointer}
 @media(max-width:900px){.site-header{flex-wrap:wrap;gap:0;padding:12px 0 0}.site-header .logo{margin-right:auto}.site-header .nav-note{display:none}.main-nav{order:2;flex:0 0 calc(100% + 36px);justify-content:flex-start;overflow-x:auto;margin:10px -18px 0;padding:0 18px 12px;scrollbar-width:thin}.page-section{padding-top:44px}}
 @media(max-width:600px){.site-header{min-height:auto}.main-nav{gap:18px}.main-nav a,.main-nav button{font-size:10px}.site-footer{grid-template-columns:1fr;gap:20px}.footer-links,.footer-placeholders{justify-content:flex-start}.footer-bottom{grid-column:auto}}
+
+
+/* China Ready discovery, field guide, and market-learning signup */
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.hero-actions .hero-cta{display:inline-block;text-decoration:none}
+.hero-cta-secondary{background:transparent;color:#c76645}
+.hero-cta:hover,.hero-cta:focus-visible{filter:brightness(.94);outline:2px solid #c76645;outline-offset:3px}
+.hero-note,.section-intro{max-width:760px;color:#6b716b;font-size:15px}
+.hero-note{font-size:12px;margin-top:18px}
+.discovery{padding-bottom:36px}
+.discovery>.section-head>div{max-width:750px}
+.discovery>.section-head .eyebrow{margin-bottom:8px}
+.discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.discovery-card{display:flex;flex-direction:column;background:#fffdf9;border:1px solid #e6e0d6;padding:22px;min-height:390px}
+.discovery-card-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.discovery-place{font:10px 'DM Mono';text-transform:uppercase;color:#6b716b}
+.discovery-card h3{font-size:23px;line-height:1.15;letter-spacing:-.035em;margin:28px 0 10px}
+.discovery-card>p{font-size:13px;color:#505953;margin:0 0 20px}
+.discovery-sources{display:grid;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid #e6e0d6}
+.discovery-sources a{font:11px 'DM Mono';color:#b85b3e;text-decoration:none}
+.discovery-sources a:hover,.discovery-sources a:focus-visible{text-decoration:underline}
+.discovery-check{display:grid;gap:5px;margin-top:18px;background:#f4f1ea;padding:13px}
+.discovery-check strong{font:10px 'DM Mono';text-transform:uppercase;color:#c76645}
+.discovery-check span{font-size:12px;color:#505953}
+.discovery-method{display:grid;grid-template-columns:minmax(180px,.8fr) 2fr auto;gap:24px;align-items:center;background:#17211e;color:#f4f1ea;padding:26px;margin-top:18px}
+.discovery-method .eyebrow{margin:0 0 8px;color:#ed9d7e}
+.discovery-method h3{margin:0;font-size:20px}
+.discovery-method>p{margin:0;color:#c6cbc4;font-size:13px}
+.discovery-method .text-button{white-space:nowrap}
+.field-guide{background:#fffdf9;border:1px solid #e6e0d6;padding:34px;margin-top:24px}
+.field-guide-header{display:flex;justify-content:space-between;gap:28px;align-items:flex-end}
+.field-guide-header>div{max-width:760px}
+.field-guide-header h2{font-size:clamp(30px,4vw,46px);line-height:1.05}
+.field-guide-header p:not(.eyebrow){color:#505953;max-width:680px}
+.field-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:26px}
+.field-guide-stage{border:1px solid #e6e0d6;padding:20px}
+.field-guide-stage h3{margin:0 0 12px;font-size:18px}
+.field-guide-stage ul{margin:0;padding-left:19px;color:#505953;font-size:13px}
+.field-guide-stage li+li{margin-top:9px}
+.field-guide-note{color:#6b716b;font-size:11px;margin:20px 0}
+.field-guide-cta{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid #e6e0d6;padding-top:18px}
+.field-guide-cta p{margin:0;color:#505953;font-size:13px}
+.field-guide-cta .text-button,.discovery-method .text-button{border:0;background:none;color:#ed9d7e;font:11px 'DM Mono';cursor:pointer}
+.field-guide-cta .text-button{color:#c76645;text-align:left}
+.beta-signup form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.beta-signup form>input{grid-column:1/-1;width:100%}
+.beta-signup form>select{grid-column:1/-1;width:100%;min-height:46px}
+.beta-question-label{grid-column:1/-1;font:11px 'DM Mono';color:#c6cbc4}
+.beta-signup form>.hero-cta{justify-self:start}
+.beta-question-note{font-size:11px!important;color:#aeb8b0!important;margin:10px 0 0}
+@media(max-width:900px){.discovery-grid{grid-template-columns:1fr 1fr}.discovery-method{grid-template-columns:1fr 1fr}.discovery-method>p{grid-column:1/-1;grid-row:2}.discovery-method .text-button{justify-self:start}}
+@media(max-width:620px){.hero-actions{display:grid;justify-items:start}.discovery-grid,.field-guide-grid{grid-template-columns:1fr}.discovery-card{min-height:0}.discovery-method{grid-template-columns:1fr;padding:22px}.discovery-method>p{grid-column:auto;grid-row:auto}.field-guide{padding:24px 20px}.field-guide-header{display:block}.guide-print{margin-top:10px}.field-guide-cta{display:block}.field-guide-cta .text-button{margin-top:12px}}
+@media print{
+  @page{size:auto;margin:14mm}
+  body{background:#fff!important}
+  body *{visibility:hidden!important}
+  #field-guide,#field-guide *{visibility:visible!important}
+  #field-guide{position:absolute!important;left:0;top:0;width:100%;margin:0;padding:0;border:0;background:#fff;color:#17211e}
+  #field-guide .guide-print,#field-guide .field-guide-cta{display:none!important}
+  #field-guide .field-guide-header{display:block}
+  #field-guide .field-guide-header h2{font-size:30pt}
+  #field-guide .field-guide-grid{grid-template-columns:1fr 1fr;gap:8mm}
+  #field-guide .field-guide-stage{break-inside:avoid;padding:5mm}
+  #field-guide .field-guide-stage li{font-size:10pt}
+  #field-guide .field-guide-note{font-size:8pt}
+}
+
+.contributor-invite{display:grid;gap:5px;margin:22px 0;padding:16px;background:#f4f1ea;border-left:3px solid #c76645;max-width:650px}
+.contributor-invite strong{font:11px 'DM Mono';text-transform:uppercase;color:#c76645}
+.contributor-invite span{color:#505953;font-size:13px}
