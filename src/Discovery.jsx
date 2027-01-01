@@ -92,7 +92,7 @@ export default function Discovery({ onJoin }) {
             <div className="workstay-source">
               <a href={stay.sourceUrl} target="_blank" rel="noopener noreferrer">Open original listing ↗</a>
               {stay.secondarySourceUrl && <a href={stay.secondarySourceUrl} target="_blank" rel="noopener noreferrer">{stay.secondarySourceLabel} ↗</a>}
-              <span>Source reviewed Jan 1, 2027 · public listing, not operator confirmed</span>
+              <span>{stay.freshnessNote} Public listing, not operator-confirmed.</span>
             </div>
           </article>
         ))}
