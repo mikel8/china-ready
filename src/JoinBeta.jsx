@@ -1,6 +1,7 @@
 import {useState} from 'react';
 
 const API='https://hqcklghtagnlihrccyqo.supabase.co/functions/v1/ebm-audience';
+const GUIDE_API='https://hqcklghtagnlihrccyqo.supabase.co/functions/v1/chinaready-field-kit';
 const questionOptions=[
   'Finding a budget-friendly work base',
   'Finding China-based remote-work communities',
@@ -21,27 +22,26 @@ export default function JoinBeta(){
     e.preventDefault();
     setState('saving');
     try{
-      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(betaUpdates?{
-        action:'subscribe',
-        email:email.trim().toLowerCase(),
-        source_product:'chinaready',
-        source_page:window.location.href,
-        referrer:document.referrer,
-        utm_params:{...(question?{beta_question:question}:{}),...(tripWindow?{trip_window:tripWindow}:{}),beta_offer:'founder_route_review_10'},
-        consent:true,
-        consent_version:'2027-01-01-chinaready-beta-explicit-opt-in'
-      }:{
-        action:'chinaready_field_kit',
-        email:email.trim().toLowerCase()
-      })});
-      const result=await r.json().catch(()=>({}));
-      if(!r.ok)throw new Error(result.error||'signup_failed');
-      setState(result.duplicate?'duplicate':betaUpdates?'beta-success':'guide-success');
+      let betaResult=null;
+      if(betaUpdates){
+        const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          action:'subscribe',email:email.trim().toLowerCase(),source_product:'chinaready',
+          source_page:window.location.href,referrer:document.referrer,
+          utm_params:{...(question?{beta_question:question}:{}),...(tripWindow?{trip_window:tripWindow}:{}),beta_offer:'founder_route_review_10'},
+          consent:true,consent_version:'2027-01-01-chinaready-beta-explicit-opt-in'
+        })});
+        betaResult=await r.json().catch(()=>({}));
+        if(!r.ok)throw new Error(betaResult.error||'signup_failed');
+      }
+      const guideResponse=await fetch(GUIDE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.trim().toLowerCase()})});
+      const guideResult=await guideResponse.json().catch(()=>({}));
+      if(!guideResponse.ok)throw new Error(betaUpdates?'beta_saved_guide_failed':guideResult.error||'guide_delivery_failed');
+      setState(betaUpdates?'beta-success':'guide-success');
       setEmail('');
       setQuestion('');
       setTripWindow('');
     }catch(error){
-      setState(error.message==='rate_limited'?'rate_limited':'error');
+      setState(error.message==='rate_limited'?'rate_limited':error.message==='beta_saved_guide_failed'?'beta-saved-guide-failed':'error');
     }
   };
   return <section className="beta-signup" aria-labelledby="beta-signup-title">
@@ -77,6 +77,7 @@ export default function JoinBeta(){
     {state==='duplicate'&&<p className="beta-status" role="status">This address is already confirmed for China Ready beta updates. We sent the complete Field Kit again.</p>}
     <p className="beta-consent">The Field Kit email is sent only to deliver the guide you requested. Beta updates are a separate, optional opt-in and are not the general EBM Apps newsletter.</p>
     <p className="beta-question-note">For the first 10 volunteers considering a 2–6 week stay within the next year, the beta also offers a free, manually reviewed work-base brief.</p>
+    {state==='beta-saved-guide-failed'&&<p className="beta-error" role="alert">Your beta request was received, but the Field Kit email did not send. Please submit the kit request again; you won’t be added to beta twice.</p>}
     {state==='error'&&<p className="beta-error" role="alert">We couldn’t send the Field Kit. Please try again.</p>}
     {state==='rate_limited'&&<p className="beta-error" role="alert">Too many requests. Please try again later.</p>}
   </section>;
