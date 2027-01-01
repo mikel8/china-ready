@@ -24,7 +24,7 @@ function SiteHeader({ onNavigate, onAssessment }) {
       <a className="logo" href="#home" onClick={(event) => { event.preventDefault(); onNavigate('home'); }}>
         China <i>Ready</i>
       </a>
-      <span className="nav-note">Your first month in China, made understandable</span>
+      <span className="nav-note">China Ready turns local evidence into a first-stay decision brief</span>
       <nav className="main-nav" aria-label="Main navigation">
         <a href="#home" onClick={(event) => { event.preventDefault(); onNavigate('home'); }}>Home</a>
         <a href="#discover" onClick={(event) => { event.preventDefault(); onNavigate('discover'); }}>Discover</a>
@@ -64,23 +64,23 @@ export default function App() {
     <main>
       {header}
       <section className="hero" id="home">
-        <p className="eyebrow">Find a workable place to stay, work, and explore China</p>
+        <p className="eyebrow">Find out whether a China work-stay could work for you</p>
         <h1>Work from somewhere<br/><em>you haven’t discovered yet.</em></h1>
-        <p className="lede">For remote workers and independent builders who want more than the familiar nomad circuit: find a budget-conscious place to stay, a dependable place to work, and people to meet. We turn Chinese-language local leads into English field notes, then help you plan a first stay without pretending every detail is already solved.</p>
+        <p className="lede">Before you book, China Ready helps you check the parts that make or break a work-stay: a place to sleep, a call-ready workspace, realistic total cost, people to meet, and a fallback. We turn scattered local evidence into an English-first brief with clear dates, sources, and unanswered questions.</p>
         <div className="hero-actions">
-          <a className="hero-cta" href="#discover" onClick={(event) => { event.preventDefault(); navigateTo('discover'); }}>Explore emerging communities →</a>
+          <a className="hero-cta" href="#discover" onClick={(event) => { event.preventDefault(); navigateTo('discover'); }}>See how we evaluate a work base →</a>
           <a className="hero-cta hero-cta-secondary" href="#field-guide" onClick={(event) => { event.preventDefault(); navigateTo('field-guide'); }}>Get the free field guide</a>
           <button className="hero-cta hero-cta-secondary" onClick={() => setView('assessment')}>Check your first-month readiness</button>
         </div>
-        <p className="hero-note">A discovery guide and planning companion—not a booking service or a promise that a listing is current.</p>
+        <p className="hero-note">A practical research and planning service. We do not book rooms or promise that a lead is currently available.</p>
       </section>
 
       <section className="purpose" id="mission">
         <p className="eyebrow">The gap we’re here to close</p>
-        <h2>Not just a tourist stop. Find the work base and community.</h2>
+        <h2>Not another city list. A decision brief for your first work-stay.</h2>
         <div className="purpose-copy">
-          <p>You may already know the familiar hubs. We look for the less obvious work-and-stay options taking shape inside China: co-living, shared work rooms, builder communities, and local events. Chinese-language sources are often the first clue, so we translate the useful context and link back to the original.</p>
-          <p>The goal is practical: keep your work functioning, find lodging and workspace that fit your budget, and meet people who can make an unfamiliar place feel approachable.</p>
+          <p>Most travel pages tell you where to go. China Ready asks whether the place can support your actual work and stay: can you sleep, take calls, afford the full setup, join a community, and recover when the first plan fails? We synthesize local evidence into that answer instead of sending you away to assemble it yourself.</p>
+          <p>We are starting with Chinese-language communities and local reporting that are hard to use from abroad. Each brief separates supported facts from open questions and gives you a concrete verification plan. The goal is to help a curious traveler try a less familiar place without pretending the unknowns are solved.</p>
         </div>
       </section>
 
@@ -128,7 +128,7 @@ export default function App() {
 function SiteFooter({ onNavigate, onReport }) {
   return (
     <footer className="site-footer">
-      <div className="footer-brand"><span className="logo">China <i>Ready</i></span><p>Discover emerging China. Plan a workable first month.</p></div>
+      <div className="footer-brand"><span className="logo">China <i>Ready</i></span><p>Discover China. Decide whether the work-stay fits.</p></div>
       <div className="footer-links">
         <a href="/blog/">Blog</a>
         <a href="#discover" onClick={(event) => { event.preventDefault(); onNavigate('discover'); }}>Discover</a>
