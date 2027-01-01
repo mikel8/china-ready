@@ -15,6 +15,7 @@
 .site-header .logo{flex:0 0 auto;color:#17211e;text-decoration:none}
 .main-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.7vw,22px);flex:1;height:auto;border:0;white-space:nowrap}
 .main-nav a,.main-nav button{border:0;background:none;padding:8px 0;color:#505953;text-decoration:none;font:11px 'DM Mono';cursor:pointer}
+.main-nav a.nav-guide{border:1px solid #c76645;padding:7px 10px;color:#b75c3e}
 .main-nav a:hover,.main-nav a:focus-visible,.main-nav button:hover,.main-nav button:focus-visible{color:#c76645;text-decoration:underline;text-underline-offset:5px}
 .main-nav a:focus-visible,.main-nav button:focus-visible,.site-header .logo:focus-visible{outline:2px solid #c76645;outline-offset:4px}
 .page-anchor,.page-section,.hero,.purpose{scroll-margin-top:96px}
