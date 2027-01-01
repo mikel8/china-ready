@@ -64,9 +64,9 @@ export default function App() {
     <main>
       {header}
       <section className="hero" id="home">
-        <p className="eyebrow">A field guide to China’s emerging remote-work communities</p>
+        <p className="eyebrow">Find a workable place to stay, work, and explore China</p>
         <h1>Work from somewhere<br/><em>you haven’t discovered yet.</em></h1>
-        <p className="lede">China Ready follows locally built nomad and remote-work communities, including Chinese-language sources, and turns the useful context into practical English field notes. Plan a first month that protects your work while opening the door to a genuinely different experience.</p>
+        <p className="lede">For remote workers and independent builders who want more than the familiar nomad circuit: find a budget-conscious place to stay, a dependable place to work, and people to meet. We turn Chinese-language local leads into English field notes, then help you plan a first stay without pretending every detail is already solved.</p>
         <div className="hero-actions">
           <a className="hero-cta" href="#discover" onClick={(event) => { event.preventDefault(); navigateTo('discover'); }}>Explore emerging communities →</a>
           <a className="hero-cta hero-cta-secondary" href="#field-guide" onClick={(event) => { event.preventDefault(); navigateTo('field-guide'); }}>Get the free field guide</a>
@@ -77,10 +77,10 @@ export default function App() {
 
       <section className="purpose" id="mission">
         <p className="eyebrow">The gap we’re here to close</p>
-        <h2>Global directories are a reference point. China needs a closer look.</h2>
+        <h2>Not just a tourist stop. Find the work base and community.</h2>
         <div className="purpose-copy">
-          <p>Broad nomad directories can help compare established hubs. China Ready has a different job: follow new opportunities taking shape inside China, make local sources easier to discover in English, and show what a remote worker should verify before committing a month.</p>
-          <p>We’re building around the first real stay: keep your work functioning, learn how daily life works, and meet people who can make an unfamiliar place feel approachable.</p>
+          <p>You may already know the familiar hubs. We look for the less obvious work-and-stay options taking shape inside China: co-living, shared work rooms, builder communities, and local events. Chinese-language sources are often the first clue, so we translate the useful context and link back to the original.</p>
+          <p>The goal is practical: keep your work functioning, find lodging and workspace that fit your budget, and meet people who can make an unfamiliar place feel approachable.</p>
         </div>
       </section>
 
