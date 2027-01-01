@@ -200,3 +200,51 @@
 
 /* Consent and form layout for email-delivered Field Kit */
 .beta-signup form{display:grid;gap:12px;align-items:start}.beta-signup input[type=email]{width:100%;flex:none}.beta-opt-in{display:flex;gap:10px;align-items:flex-start;color:#c6cbc4;font-size:13px;line-height:1.45}.beta-signup .beta-opt-in input[type=checkbox]{flex:0 0 auto;width:auto;margin:3px 0 0;accent-color:#ed9d7e}.beta-question-label{font:11px 'DM Mono';color:#c6cbc4}.beta-signup select{width:100%;max-width:560px}
+
+/* Source-backed work-stay database */
+.workstay-controls{display:grid;grid-template-columns:1fr 1fr 2fr;gap:12px;background:#fffdf9;border:1px solid #e6e0d6;padding:16px;margin:26px 0 12px}
+.workstay-controls label{display:grid;gap:6px;font:10px 'DM Mono';text-transform:uppercase;color:#6b716b}
+.workstay-controls select,.workstay-controls input{width:100%;min-height:42px;border:1px solid #c8c3b8;background:#fffdf9;padding:9px 11px;color:#17211e;font:13px 'DM Sans'}
+.workstay-results{font:11px 'DM Mono';color:#6b716b;margin:0 0 14px}
+.workstay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.workstay-card{display:flex;flex-direction:column;background:#fffdf9;border:1px solid #e6e0d6;padding:22px;min-width:0}
+.workstay-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.workstay-card-head h3{font-size:24px;line-height:1.15;letter-spacing:-.035em;margin:10px 0 2px}
+.workstay-local-name{font-size:12px;color:#6b716b;margin:0}
+.compare-check{display:flex;align-items:center;gap:6px;white-space:nowrap;font:10px 'DM Mono';color:#6b716b}
+.compare-check input{accent-color:#c76645}
+.workstay-summary{font-size:13px;color:#505953;min-height:60px}
+.workstay-price{background:#17211e;color:#f4f1ea;padding:14px 16px;margin:8px 0}
+.workstay-price>span{display:block;font:9px 'DM Mono';text-transform:uppercase;color:#ed9d7e}
+.workstay-price>strong{font-size:23px}.workstay-price small{font:11px 'DM Mono';color:#c6cbc4}
+.workstay-price p{font-size:11px;color:#c6cbc4;margin:2px 0 0}
+.workstay-facts{display:grid;gap:0;margin:8px 0}
+.workstay-facts>div{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #e6e0d6}
+.workstay-facts dt{font:9px 'DM Mono';text-transform:uppercase;color:#6b716b}
+.workstay-facts dd{margin:0;font-size:12px;color:#505953}
+.workstay-unknowns{background:#f8f1eb;border-left:3px solid #c76645;padding:12px 14px;margin-top:10px}
+.workstay-unknowns strong{font:9px 'DM Mono';text-transform:uppercase;color:#c76645}
+.workstay-unknowns p{font-size:12px;color:#505953;margin:5px 0 0}
+.workstay-prices{margin-top:14px}
+.workstay-prices summary{font:10px 'DM Mono';color:#b85b3e;cursor:pointer}
+.workstay-prices ul{list-style:none;padding:0;margin:10px 0 0}
+.workstay-prices li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e6e0d6;padding:8px 0;font-size:11px;color:#505953}
+.workstay-prices li strong{color:#17211e;text-align:right}
+.workstay-source{display:grid;gap:7px;border-top:1px solid #e6e0d6;padding-top:13px;margin-top:auto}
+.workstay-source a{font:10px 'DM Mono';color:#b85b3e;text-decoration:none}
+.workstay-source a:hover,.workstay-source a:focus-visible{text-decoration:underline}
+.workstay-source span{font:9px 'DM Mono';color:#77736c}
+.workstay-empty{padding:28px;background:#fffdf9;border:1px solid #e6e0d6}
+.workstay-empty h3{margin:0 0 6px}.workstay-empty p{color:#505953}
+.workstay-empty button,.workstay-compare-head button{background:none;border:1px solid #c76645;color:#b85b3e;padding:9px 12px;font:10px 'DM Mono';cursor:pointer}
+.workstay-notice{color:#b85b3e;font-size:12px}
+.workstay-compare{margin-top:24px;background:#fffdf9;border:1px solid #e6e0d6;padding:20px}
+.workstay-compare-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.workstay-compare-head h3{font-size:22px;margin:0}
+.workstay-compare-scroll{overflow-x:auto}
+.workstay-compare table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}
+.workstay-compare th,.workstay-compare td{vertical-align:top;border-top:1px solid #e6e0d6;padding:11px;font-size:12px}
+.workstay-compare thead th{font-size:13px}
+.workstay-compare th:first-child{width:140px;font:9px 'DM Mono';text-transform:uppercase;color:#6b716b}
+.workstay-compare th span,.workstay-compare td span{display:block;font:9px 'DM Mono';color:#6b716b;margin-top:5px}
+@media(max-width:760px){.workstay-controls{grid-template-columns:1fr}.workstay-grid{grid-template-columns:1fr}.workstay-summary{min-height:0}.workstay-facts>div{grid-template-columns:105px 1fr}.workstay-card{padding:18px}}

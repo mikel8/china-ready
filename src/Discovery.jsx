@@ -1,92 +1,122 @@
-const leads = [
-  {
-    place: 'Dali · Yunnan',
-    tag: 'Community signal · strongest current lead',
-    title: 'A real community signal. A visitor-ready plan still needs proof.',
-    summary: 'A Yunnan government report from September 2026 describes Dali’s NCC community as a village-based work-and-stay setting with a shared office, public reading room, peer support, community events, and links to local projects. That is stronger evidence of a working community than a scenic-city listing.',
-    source: 'Yunnan government report · Sep 7, 2026 · Chinese',
-    url: 'https://yndx.gov.cn/html/260907/21736.html',
-    secondSource: 'Dali community listing · Chinese',
-    secondUrl: 'https://youmin.co/communities/ncc-dali',
-    openQuestion: 'Not confirmed yet: current room cost and dates, whether short-stay international guests are accepted, quiet video-call setup, and what workspace access is included.'
-  },
-  {
-    place: 'Wuyishan · Fujian',
-    tag: 'Low-cost lead · dated report',
-    title: 'Shared facilities may make a small-town trial possible.',
-    summary: 'Local reporting describes a Wufu community with dorms, shared work areas, kitchens, and activities. A January 2026 article reported low-cost stays. The report is a lead, not a current quote or proof that the offer is still operating.',
-    source: 'Great Wuyi local report · Jan 14, 2026 · Chinese',
-    url: 'https://www.greatwuyi.com/info/content/202601/14/c1571766.html',
-    secondSource: 'Community listing · Chinese',
-    secondUrl: 'https://youmin.co/communities/dn-wuyishan',
-    openQuestion: 'Confirm today’s total price, minimum stay, foreign-guest registration, internet and call privacy, transport, groceries, and current operation.'
-  },
-  {
-    place: 'Anji · Zhejiang',
-    tag: 'Rural work-and-stay experiment · access unknown',
-    title: 'A different pace, with basic visitor questions unanswered.',
-    summary: 'Chinese-language community and institutional profiles describe DNA Anji as a rural shared-work and stay experiment. The material points to an interesting model, but does not establish current operation or whether an international visitor can book a short stay.',
-    source: 'NextStop community profile · Chinese',
-    url: 'https://nextstop.im/community-dna.html',
-    secondSource: 'China Academy of Art case note · Chinese',
-    secondUrl: 'https://betterchina.caa.edu.cn/case/c111.html',
-    openQuestion: 'Verify current operation, visitor eligibility, booking steps, language support, work setup, internet, and length of stay.'
-  },
-  {
-    place: 'Huangshan · Anhui',
-    tag: 'Early signal · not a work-base recommendation',
-    title: 'Look beyond the attraction; first locate a usable work setup.',
-    summary: 'Recent Chinese-language research describes “new hometown” initiatives and an NCC community exploring AI-enabled solo work and local collaboration. This is a signal to investigate, not evidence of a visitor-ready desk, room, or community package.',
-    source: 'People’s Forum research · Jul 20, 2026 · Chinese',
-    url: 'https://paper.people.com.cn/rmlt/pc/content/202607/20/content_30178497.html',
-    secondSource: 'Community directory · Chinese',
-    secondUrl: 'https://youmin.co/',
-    openQuestion: 'Identify the exact operator and location, then establish visitor access, accommodation, workspace, language, transport, and realistic total cost.'
-  }
-];
+import { useMemo, useState } from 'react';
+import { workStays } from './data/workStays';
 
 const checks = [
-  ['Sleep', 'Can I stay there for my dates, and will the property handle the required guest registration?'],
+  ['Sleep', 'Can I stay there for my dates, and will the property handle required guest registration?'],
   ['Work', 'Can I take calls, get dependable internet and power, and reach a backup workspace?'],
-  ['Budget', 'What is the real total for bed, desk, transport, food, and fallback—not a headline price?'],
-  ['People', 'Is there a community I can actually join, and what language do people use?'],
+  ['Budget', 'What is the total for the room, desk, transport, food, and fallback—not just the headline price?'],
+  ['People', 'Is there a community I can join, and what language do people use?'],
   ['First week', 'What can I test on arrival, and what is my fallback if the setup fails?']
 ];
 
 export default function Discovery({ onJoin }) {
+  const [destination, setDestination] = useState('all');
+  const [budget, setBudget] = useState('all');
+  const [query, setQuery] = useState('');
+  const [compareIds, setCompareIds] = useState([]);
+  const [compareNotice, setCompareNotice] = useState('');
+
+  const visibleStays = useMemo(() => workStays.filter((stay) => {
+    const matchesDestination = destination === 'all' || stay.destinationKey === destination;
+    const matchesBudget = budget === 'all' || stay.priceFromCnyMonthly <= Number(budget);
+    const term = query.trim().toLowerCase();
+    const matchesQuery = !term || [stay.name, stay.localName, stay.destination, stay.summary].some((value) => value.toLowerCase().includes(term));
+    return matchesDestination && matchesBudget && matchesQuery;
+  }), [destination, budget, query]);
+
+  const selectedStays = workStays.filter((stay) => compareIds.includes(stay.id));
+  const toggleCompare = (id) => {
+    setCompareNotice('');
+    setCompareIds((current) => {
+      if (current.includes(id)) return current.filter((item) => item !== id);
+      if (current.length >= 3) {
+        setCompareNotice('Compare up to three places at a time.');
+        return current;
+      }
+      return [...current, id];
+    });
+  };
+
   return (
     <section className="discovery page-section" id="discover" aria-labelledby="discovery-title">
       <div className="section-head">
-        <div><p className="eyebrow">China Ready work-base briefs · source-linked · updated Jan 2027</p><h2 id="discovery-title">A place is only useful if your work can happen there.</h2></div>
-        <span className="count">Signals, fit questions, and open unknowns</span>
+        <div><p className="eyebrow">China Ready work-stay database · source-linked</p><h2 id="discovery-title">Find a place where your work can happen.</h2></div>
+        <span className="count">{workStays.length} sourced place records · early snapshot</span>
       </div>
-      <p className="section-intro">China Ready is not another list of places to click through. We take local reports, community pages, and operator information and turn them into a decision brief for a first work-stay: what the evidence supports, what your work setup needs, what remains unanswered, and what to verify before you spend money.</p>
-      <div className="fit-checks" aria-label="China Ready work-base checks">
-        {checks.map(([title, detail], index) => (
-          <article className="fit-check" key={title}><span className="city-index">0{index + 1}</span><h3>{title}</h3><p>{detail}</p></article>
-        ))}
+      <p className="section-intro">Compare real work-and-stay communities in Dali and Huangshan/Yixian. We translate and organize public information around the first-month decision: room options, listed prices, workspace, and the questions still worth confirming before you book.</p>
+      <div className="discovery-proof"><strong>Read the evidence carefully</strong><p>These are public-source records, not live inventory or operator-confirmed offers. Prices and facilities can change. We show the source and date reviewed, and leave internet quality, call privacy, international guest acceptance, and other unconfirmed details visible.</p></div>
+
+      <div className="workstay-controls" aria-label="Filter work-stay listings">
+        <label>Destination
+          <select value={destination} onChange={(event) => setDestination(event.target.value)}>
+            <option value="all">All starting areas</option>
+            <option value="dali">Dali · Yunnan</option>
+            <option value="huangshan">Huangshan / Yixian · Anhui</option>
+          </select>
+        </label>
+        <label>Listed monthly price
+          <select value={budget} onChange={(event) => setBudget(event.target.value)}>
+            <option value="all">Any listed starting price</option>
+            <option value="1000">Up to ¥1,000</option>
+            <option value="1500">Up to ¥1,500</option>
+            <option value="2000">Up to ¥2,000</option>
+            <option value="3000">Up to ¥3,000</option>
+          </select>
+        </label>
+        <label className="workstay-search">Search places
+          <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Name or destination" />
+        </label>
       </div>
-      <div className="discovery-proof"><strong>How this differs from a destination directory</strong><p>A directory helps you find a listing. China Ready is meant to help you decide whether a specific place could work for <em>your</em> first few weeks: we connect the stay, workspace, community, arrival friction, and fallback; date the evidence; and make missing answers visible. We do not claim a lead is bookable until it is confirmed.</p></div>
-      <div className="discovery-grid">
-        {leads.map((lead, index) => (
-          <article className="discovery-card" key={lead.place}>
-            <div className="discovery-card-top"><span className="city-index">FIELD SIGNAL 0{index + 1}</span><span className="discovery-place">{lead.place}</span></div>
-            <p className="discovery-tag">{lead.tag}</p>
-            <h3>{lead.title}</h3>
-            <p>{lead.summary}</p>
-            <div className="discovery-check"><strong>What a traveler still needs answered</strong><span>{lead.openQuestion}</span></div>
-            <details className="discovery-sources">
-              <summary>Evidence trail · open original sources</summary>
-              <a href={lead.url} target="_blank" rel="noopener noreferrer">{lead.source} ↗</a>
-              <a href={lead.secondUrl} target="_blank" rel="noopener noreferrer">{lead.secondSource} ↗</a>
+
+      <p className="workstay-results" aria-live="polite">Showing {visibleStays.length} of {workStays.length} places. Prices are listed monthly CNY figures; room and bed basis varies.</p>
+      {visibleStays.length ? <div className="workstay-grid">
+        {visibleStays.map((stay) => (
+          <article className="workstay-card" key={stay.id}>
+            <div className="workstay-card-head">
+              <div><span className="city-index">{stay.destination}</span><h3>{stay.name}</h3><p className="workstay-local-name">{stay.localName}</p></div>
+              <label className="compare-check"><input type="checkbox" checked={compareIds.includes(stay.id)} onChange={() => toggleCompare(stay.id)} /> Compare</label>
+            </div>
+            <p className="workstay-summary">{stay.summary}</p>
+            <div className="workstay-price"><span>Listed from</span><strong>¥{stay.priceFromCnyMonthly.toLocaleString()} <small>/ month</small></strong><p>{stay.priceBasis}</p></div>
+            <dl className="workstay-facts">
+              <div><dt>Minimum stay</dt><dd>{stay.minimumStay}</dd></div>
+              <div><dt>Workspace</dt><dd>{stay.workspace}</dd></div>
+              <div><dt>Internet & calls</dt><dd>{stay.connectivity}</dd></div>
+              <div><dt>International guests</dt><dd>{stay.guestEligibility}</dd></div>
+            </dl>
+            <div className="workstay-unknowns"><strong>Confirm before booking</strong><p>{stay.openQuestions}</p></div>
+            <details className="workstay-prices">
+              <summary>See listed room and bed prices</summary>
+              <ul>{stay.prices.map((price) => <li key={price.label}><span>{price.label}</span><strong>{price.monthlyCny ? `¥${price.monthlyCny.toLocaleString()}/month` : price.note}</strong></li>)}</ul>
             </details>
+            <div className="workstay-source">
+              <a href={stay.sourceUrl} target="_blank" rel="noopener noreferrer">Open original listing ↗</a>
+              {stay.secondarySourceUrl && <a href={stay.secondarySourceUrl} target="_blank" rel="noopener noreferrer">{stay.secondarySourceLabel} ↗</a>}
+              <span>Source reviewed Jan 1, 2027 · public listing, not operator confirmed</span>
+            </div>
           </article>
         ))}
+      </div> : <div className="workstay-empty"><h3>No places match those filters yet.</h3><p>Try a wider price range or clear the search.</p><button type="button" onClick={() => { setDestination('all'); setBudget('all'); setQuery(''); }}>Clear filters</button></div>}
+
+      {compareNotice && <p className="workstay-notice" role="status">{compareNotice}</p>}
+      {selectedStays.length > 0 && <section className="workstay-compare" aria-label="Selected place comparison">
+        <div className="workstay-compare-head"><div><p className="eyebrow">Side-by-side</p><h3>Compare selected places</h3></div><button type="button" onClick={() => setCompareIds([])}>Clear</button></div>
+        <div className="workstay-compare-scroll"><table><thead><tr><th scope="col">Check</th>{selectedStays.map((stay) => <th scope="col" key={stay.id}>{stay.name}<span>{stay.destination}</span></th>)}</tr></thead><tbody>
+          <tr><th scope="row">Listed starting price</th>{selectedStays.map((stay) => <td key={stay.id}>¥{stay.priceFromCnyMonthly.toLocaleString()}/month<span>{stay.priceBasis}</span></td>)}</tr>
+          <tr><th scope="row">Minimum stay</th>{selectedStays.map((stay) => <td key={stay.id}>{stay.minimumStay}</td>)}</tr>
+          <tr><th scope="row">Workspace</th>{selectedStays.map((stay) => <td key={stay.id}>{stay.workspace}</td>)}</tr>
+          <tr><th scope="row">Internet / calls</th>{selectedStays.map((stay) => <td key={stay.id}>{stay.connectivity}</td>)}</tr>
+          <tr><th scope="row">Guest eligibility</th>{selectedStays.map((stay) => <td key={stay.id}>{stay.guestEligibility}</td>)}</tr>
+        </tbody></table></div>
+      </section>}
+
+      <div className="fit-checks" aria-label="China Ready work-base checks">
+        {checks.map(([title, detail], index) => <article className="fit-check" key={title}><span className="city-index">0{index + 1}</span><h3>{title}</h3><p>{detail}</p></article>)}
       </div>
       <div className="discovery-method">
-        <div><p className="eyebrow">The product we’re building</p><h3>Local discovery, turned into a first-month decision.</h3></div>
-        <p>We read Chinese-language sources so a visitor does not have to start from zero. The value is our English synthesis and the next questions: total cost, stay eligibility, call-ready work space, local support, and a fallback. Nominate a place or tell us which unknown would keep you from trying it.</p>
-        <button className="text-button" type="button" onClick={onJoin}>Help verify a work base →</button>
+        <div><p className="eyebrow">Help make the database useful</p><h3>Which missing fact would change your decision?</h3></div>
+        <p>We’re starting with public evidence and careful translation, then checking the most important gaps directly. Tell us which destination you’re considering or what you’d need to know before trying a first work-stay.</p>
+        <button className="text-button" type="button" onClick={onJoin}>Join the beta and tell us →</button>
       </div>
     </section>
   );
