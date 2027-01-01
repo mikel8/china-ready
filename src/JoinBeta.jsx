@@ -13,6 +13,7 @@ const questionOptions=[
 ];
 export default function JoinBeta(){
   const[email,setEmail]=useState('');
+  const[betaUpdates,setBetaUpdates]=useState(false);
   const[question,setQuestion]=useState('');
   const[tripWindow,setTripWindow]=useState('');
   const[state,setState]=useState('idle');
@@ -20,7 +21,7 @@ export default function JoinBeta(){
     e.preventDefault();
     setState('saving');
     try{
-      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(betaUpdates?{
         action:'subscribe',
         email:email.trim().toLowerCase(),
         source_product:'chinaready',
@@ -28,11 +29,14 @@ export default function JoinBeta(){
         referrer:document.referrer,
         utm_params:{...(question?{beta_question:question}:{}),...(tripWindow?{trip_window:tripWindow}:{}),beta_offer:'founder_route_review_10'},
         consent:true,
-        consent_version:'2027-01-01-chinaready-beta'
+        consent_version:'2027-01-01-chinaready-beta-explicit-opt-in'
+      }:{
+        action:'chinaready_field_kit',
+        email:email.trim().toLowerCase()
       })});
       const result=await r.json().catch(()=>({}));
       if(!r.ok)throw new Error(result.error||'signup_failed');
-      setState(result.duplicate?'duplicate':'success');
+      setState(result.duplicate?'duplicate':betaUpdates?'beta-success':'guide-success');
       setEmail('');
       setQuestion('');
       setTripWindow('');
@@ -41,32 +45,39 @@ export default function JoinBeta(){
     }
   };
   return <section className="beta-signup" aria-labelledby="beta-signup-title">
-    <p className="eyebrow">Free founding beta · first 10 route reviews</p>
-    <h2 id="beta-signup-title">Get the free Field Kit by email</h2>
-    <p>Submit your email and we’ll send a link to the printable First-Month Field Kit. You can also use and print it directly from this page. Join the separate China Ready beta list for source-linked discoveries and practical updates; the first 10 volunteers planning a 2–6 week stay in the next year can request a free founder-reviewed route review.</p>
-    <p className="beta-consent">Submitting requests the Field Kit by email and starts the separate China Ready beta signup. The email includes the guide link and a confirmation link; future beta updates begin only after confirmation. This is not the general EBM Apps newsletter. Unsubscribe anytime.</p>
-    {state==='success'||state==='duplicate'
-      ? <p className="beta-status" role="status">{state==='duplicate'?'This address is already confirmed. We sent the Field Kit link again.':'Check your inbox for the Field Kit link and the confirmation link for future beta updates.'}</p>
-      : <form onSubmit={submit}>
-          <label className="sr-only" htmlFor="china-ready-beta-email">Email address</label>
-          <input id="china-ready-beta-email" type="email" autoComplete="email" required maxLength="254" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email"/>
-          <label className="beta-question-label" htmlFor="china-ready-beta-question">Optional: what is your biggest first-month question?</label>
-          <select id="china-ready-beta-question" value={question} onChange={e=>setQuestion(e.target.value)}>
-            <option value="">Choose one (optional)</option>
-            {questionOptions.map(option=><option key={option} value={option}>{option}</option>)}
-          </select>
-          <label className="beta-question-label" htmlFor="china-ready-beta-window">Optional: when might you go?</label>
-          <select id="china-ready-beta-window" value={tripWindow} onChange={e=>setTripWindow(e.target.value)}>
-            <option value="">Choose a rough window (optional)</option>
-            <option value="within-3-months">Within 3 months</option>
-            <option value="3-to-6-months">3–6 months</option>
-            <option value="6-to-12-months">6–12 months</option>
-            <option value="exploring">Just exploring</option>
-          </select>
-          <button className="hero-cta" disabled={state==='saving'}>{state==='saving'?'Saving…':'Join the free beta →'}</button>
-        </form>}
-    <p className="beta-question-note">The pilot is small and reviewed manually. Your optional answer is stored with your China Ready signup to help shape the research.</p>
-    {state==='error'&&<p className="beta-error" role="alert">We couldn’t save that email. Please try again.</p>}
-    {state==='rate_limited'&&<p className="beta-error" role="alert">Please try again later.</p>}
+    <p className="eyebrow">Free China First-Month Field Kit</p>
+    <h2 id="beta-signup-title">Get the complete Field Kit by email</h2>
+    <p>Enter your email and we’ll send the full printable kit. The preview above shows what it covers; the complete worksheets and operator message arrive in your inbox. Requesting the kit does not subscribe you to ongoing beta emails.</p>
+    <form onSubmit={submit}>
+      <label className="sr-only" htmlFor="china-ready-beta-email">Email address</label>
+      <input id="china-ready-beta-email" type="email" autoComplete="email" required maxLength="254" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email"/>
+      <label className="beta-opt-in">
+        <input type="checkbox" checked={betaUpdates} onChange={e=>setBetaUpdates(e.target.checked)}/>
+        <span>Also send me occasional China Ready beta updates and invitations. I can unsubscribe anytime.</span>
+      </label>
+      {betaUpdates&&<>
+        <label className="beta-question-label" htmlFor="china-ready-beta-question">Optional: what is your biggest first-month question?</label>
+        <select id="china-ready-beta-question" value={question} onChange={e=>setQuestion(e.target.value)}>
+          <option value="">Choose one (optional)</option>
+          {questionOptions.map(option=><option key={option} value={option}>{option}</option>)}
+        </select>
+        <label className="beta-question-label" htmlFor="china-ready-beta-window">Optional: when might you go?</label>
+        <select id="china-ready-beta-window" value={tripWindow} onChange={e=>setTripWindow(e.target.value)}>
+          <option value="">Choose a rough window (optional)</option>
+          <option value="within-3-months">Within 3 months</option>
+          <option value="3-to-6-months">3–6 months</option>
+          <option value="6-to-12-months">6–12 months</option>
+          <option value="exploring">Just exploring</option>
+        </select>
+      </>}
+      <button className="hero-cta" disabled={state==='saving'}>{state==='saving'?'Sending…':'Email me the free Field Kit →'}</button>
+    </form>
+    {state==='guide-success'&&<p className="beta-status" role="status">Check your inbox for the complete Field Kit. You are not subscribed to ongoing beta updates.</p>}
+    {state==='beta-success'&&<p className="beta-status" role="status">Check your inbox for the complete Field Kit and the confirmation link for beta updates. Updates begin only after you confirm.</p>}
+    {state==='duplicate'&&<p className="beta-status" role="status">This address is already confirmed for China Ready beta updates. We sent the complete Field Kit again.</p>}
+    <p className="beta-consent">The Field Kit email is sent only to deliver the guide you requested. Beta updates are a separate, optional opt-in and are not the general EBM Apps newsletter.</p>
+    <p className="beta-question-note">For the first 10 volunteers considering a 2–6 week stay within the next year, the beta also offers a free, manually reviewed work-base brief.</p>
+    {state==='error'&&<p className="beta-error" role="alert">We couldn’t send the Field Kit. Please try again.</p>}
+    {state==='rate_limited'&&<p className="beta-error" role="alert">Too many requests. Please try again later.</p>}
   </section>;
 }
