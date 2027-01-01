@@ -36,7 +36,7 @@ export default function FieldGuide({ onJoin }) {
           <h2 id="field-guide-title">Test the work base before you commit to the month</h2>
           <p>This is a decision worksheet, not a directory or travel brochure. Compare realistic stay setups, check the details that can break a work week, and make a small first-week test plan.</p>
         </div>
-        <button className="hero-cta guide-print" type="button" onClick={() => window.print()}>Print or save the Field Kit as PDF ↓</button>
+        <div className="guide-actions"><button className="hero-cta guide-print" type="button" onClick={() => window.print()}>Print or save the Field Kit as PDF ↓</button><button className="hero-cta hero-cta-secondary" type="button" onClick={onJoin}>Email me the Field Kit →</button></div>
       </div>
 
       <div className="field-guide-print-content">
