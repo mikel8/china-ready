@@ -33,9 +33,11 @@ export default function JoinBeta(){
         betaResult=await r.json().catch(()=>({}));
         if(!r.ok)throw new Error(betaResult.error||'signup_failed');
       }
-      const guideResponse=await fetch(GUIDE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.trim().toLowerCase()})});
-      const guideResult=await guideResponse.json().catch(()=>({}));
-      if(!guideResponse.ok)throw new Error(betaUpdates?'beta_saved_guide_failed':guideResult.error||'guide_delivery_failed');
+      if(!(betaUpdates&&betaResult?.duplicate&&betaResult?.guide_sent)){
+        const guideResponse=await fetch(GUIDE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.trim().toLowerCase()})});
+        const guideResult=await guideResponse.json().catch(()=>({}));
+        if(!guideResponse.ok)throw new Error(betaUpdates?'beta_saved_guide_failed':guideResult.error||'guide_delivery_failed');
+      }
       setState(betaUpdates?'beta-success':'guide-success');
       setEmail('');
       setQuestion('');
