@@ -42,11 +42,11 @@ export default function JoinBeta(){
   };
   return <section className="beta-signup" aria-labelledby="beta-signup-title">
     <p className="eyebrow">Free founding beta · first 10 route reviews</p>
-    <h2 id="beta-signup-title">Get a China work-and-stay plan shaped around your trip</h2>
-    <p>Join the separate China Ready beta list for source-linked community discoveries and practical updates. The first 10 volunteers planning a 2–6 week stay in the next year can request a free founder-reviewed route review.</p>
-    <p className="beta-consent">This is the China Ready beta waitlist, not the general EBM Apps newsletter. We’ll send a confirmation email first; beta updates require confirmed consent. Unsubscribe anytime.</p>
+    <h2 id="beta-signup-title">Get the free Field Kit by email</h2>
+    <p>Submit your email and we’ll send a link to the printable First-Month Field Kit. You can also use and print it directly from this page. Join the separate China Ready beta list for source-linked discoveries and practical updates; the first 10 volunteers planning a 2–6 week stay in the next year can request a free founder-reviewed route review.</p>
+    <p className="beta-consent">Submitting requests the Field Kit by email and starts the separate China Ready beta signup. The email includes the guide link and a confirmation link; future beta updates begin only after confirmation. This is not the general EBM Apps newsletter. Unsubscribe anytime.</p>
     {state==='success'||state==='duplicate'
-      ? <p className="beta-status" role="status">{state==='duplicate'?'This address is already confirmed. If you expected an email and cannot find it, check spam or contact us.':'Check your inbox to confirm your China Ready beta waitlist email.'}</p>
+      ? <p className="beta-status" role="status">{state==='duplicate'?'This address is already confirmed. We sent the Field Kit link again.':'Check your inbox for the Field Kit link and the confirmation link for future beta updates.'}</p>
       : <form onSubmit={submit}>
           <label className="sr-only" htmlFor="china-ready-beta-email">Email address</label>
           <input id="china-ready-beta-email" type="email" autoComplete="email" required maxLength="254" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Your email"/>
