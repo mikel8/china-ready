@@ -196,3 +196,6 @@
 .guide-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 @media(max-width:760px){.guide-actions{justify-content:flex-start}.guide-actions .hero-cta{width:100%;text-align:center}}
 @media print{#field-guide .guide-actions{display:none!important}}
+
+/* Consent and form layout for email-delivered Field Kit */
+.beta-signup form{display:grid;gap:12px;align-items:start}.beta-signup input[type=email]{width:100%;flex:none}.beta-opt-in{display:flex;gap:10px;align-items:flex-start;color:#c6cbc4;font-size:13px;line-height:1.45}.beta-signup .beta-opt-in input[type=checkbox]{flex:0 0 auto;width:auto;margin:3px 0 0;accent-color:#ed9d7e}.beta-question-label{font:11px 'DM Mono';color:#c6cbc4}.beta-signup select{width:100%;max-width:560px}
