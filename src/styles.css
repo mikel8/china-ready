@@ -192,3 +192,7 @@
   #field-guide .guide-message p{font-size:10pt}
   #field-guide .field-guide-note{font-size:8pt;margin-top:8mm}
 }
+
+.guide-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+@media(max-width:760px){.guide-actions{justify-content:flex-start}.guide-actions .hero-cta{width:100%;text-align:center}}
+@media print{#field-guide .guide-actions{display:none!important}}
