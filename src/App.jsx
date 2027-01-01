@@ -28,9 +28,8 @@ function SiteHeader({ onNavigate, onAssessment }) {
       <nav className="main-nav" aria-label="Main navigation">
         <a href="#home" onClick={(event) => { event.preventDefault(); onNavigate('home'); }}>Home</a>
         <a href="#discover" onClick={(event) => { event.preventDefault(); onNavigate('discover'); }}>Discover</a>
-        <button type="button" onClick={onAssessment}>Readiness</button>
         <a href="#prepare" onClick={(event) => { event.preventDefault(); onNavigate('prepare'); }}>Prepare</a>
-        <a href="#feedback" onClick={(event) => { event.preventDefault(); onNavigate('feedback'); }}>Join beta</a>
+        <a className="nav-guide" href="#field-guide" onClick={(event) => { event.preventDefault(); onNavigate('field-guide'); }}>Free guide</a>
         <a href="/blog/">Blog</a>
       </nav>
     </header>
